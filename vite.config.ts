@@ -8,5 +8,10 @@ export default defineConfig({
 		ws,
 		tailwindcss(), 
 		sveltekit()
-	]
+	],
+	resolve: process.env.VITEST
+		? {
+				conditions: ['browser']
+			}
+		: undefined
 });
