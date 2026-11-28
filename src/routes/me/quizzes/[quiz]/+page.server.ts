@@ -232,21 +232,24 @@ export const actions: Actions = {
 
         if (answer.question.quiz.userId != locals.user?.userId) return fail(403, "Brak uprawnień do zasobu")
 
-        await db.answer.updateMany({
-            where: {
-                questionId: answer.questionId
-            },
-            data: {
-                isCorrect: false
-            }
-        })
+        const markAsCorrect = Boolean(isCorrect)
+
+        if (markAsCorrect) {
+            await db.answer.updateMany({
+                where: {
+                    questionId: answer.questionId
+                },
+                data: {
+                    isCorrect: false
+                }
+            })
+        }
 
         await db.answer.update({
             where: { id: Number(answerId) },
-            data: {
-                content: newContent,
-                isCorrect: Boolean(isCorrect)
-            }
+            data: markAsCorrect
+                ? { content: newContent, isCorrect: true }
+                : { content: newContent }
         })
     }
 };

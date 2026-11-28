@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
@@ -13,5 +14,14 @@ export default defineConfig({
 		? {
 				conditions: ['browser']
 			}
-		: undefined
+		: undefined,
+	test: {
+		include: ['src/**/*.test.ts'],
+		coverage: {
+			provider: 'v8',
+			include: ['src/**/*.ts'],
+			exclude: ['src/**/*.test.ts', 'src/**/*.d.ts'],
+			reporter: ['text', 'html']
+		}
+	}
 });

@@ -14,8 +14,20 @@ function fastRemove<T>(arr: T[], index: number): void {
     arr.pop();
 }
 
+function getSessionId(connection: WSConnection): string | undefined {
+    const cookieHeader: string | undefined = connection.metadata?.headers?.cookie
+    if (!cookieHeader) return undefined
+
+    const sessionCookie = cookieHeader
+        .split(";")
+        .map((cookie) => cookie.trim())
+        .find((cookie) => cookie.startsWith("session="))
+
+    return sessionCookie?.substring("session=".length) || undefined
+}
+
 async function isHostSecure(connection: WSConnection, quizId: string) {
-    const sessionId = connection.metadata?.headers?.cookie.split("; ").find((c: string) => c.startsWith("session=")).split('=')[1]
+    const sessionId = getSessionId(connection)
     if (!sessionId) {
         sendError(connection.id, "Nie jestes zalogowany");
         return false
@@ -138,6 +150,7 @@ function joinRoom(connection: WSConnection, roomId: string, nickname: string, us
 
     if (room.status == "closed") {
         sendError(connection.id, "Quiz już się zakończył")
+        return
     }
 
     const player: Player = {

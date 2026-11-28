@@ -7,9 +7,13 @@
         BarElement, CategoryScale, LinearScale, Colors
     } from 'chart.js';
     
+    import { summarizeScores } from '$lib/stats';
+
     ChartJS.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale);
-    
+
     let { data }: PageProps = $props();
+
+    let summary = $derived(summarizeScores(data.game.players.map((p) => p.score)));
 
     const chart_data = {
         // svelte-ignore state_referenced_locally
@@ -31,20 +35,12 @@
 			<p>Informacje o quizie</p>
 		</hgroup>
 		<p>Ilość uczestników: {data.game.players.length}</p>
-		<p>
-			Średni wynik: {Math.round(
-				data.game.players.map((p) => p.score).reduce((a, b) => a + b) / data.game.players.length
-			)}%
-		</p>
-		<p>
-			Mediana wyników: {Math.round(
-				data.game.players.length % 2
-					? data.game.players[(data.game.players.length - 1) / 2].score
-					: data.game.players.map((p) => p.score).reduce((a, b) => a + b) / data.game.players.length
-			)}%
-		</p>
-		<p>Najwyższy wynik: {Math.max(...data.game.players.map((p) => p.score))}%</p>
-		<p>Najniższy wynik: {Math.min(...data.game.players.map((p) => p.score))}%</p>
+		{#if summary}
+			<p>Średni wynik: {Math.round(summary.mean)}%</p>
+			<p>Mediana wyników: {Math.round(summary.median)}%</p>
+			<p>Najwyższy wynik: {summary.max}%</p>
+			<p>Najniższy wynik: {summary.min}%</p>
+		{/if}
 	</article>
 	<div>
 		<Bar data={chart_data} options={{ responsive: true }} />

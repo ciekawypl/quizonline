@@ -197,34 +197,36 @@
 		</article>
 	</div>
 
-	<table class="overflow-auto">
-		<thead>
-			<tr>
-				<th>Uczestnik</th>
-				<th>Status</th>
-				<th>Postęp</th>
-				<th style="width: 10%;">Akcje</th>
-			</tr>
-		</thead>
-		<tbody>
-			{#each players.values() as player}
+	<div class="overflow-auto">
+		<table>
+			<thead>
 				<tr>
-					<th>{player.nickname}</th>
-					{#if player.status == 'waiting'}
-						<th>Czeka</th>
-					{:else if player.status == 'started'}
-						<th>Rozwiązuje</th>
-					{:else if player.status == 'ended'}
-						<th>Ukończył</th>
-					{:else if player.status == 'left'}
-						<th>Wyszedł</th>
-					{/if}
-					<th>{player.solutions.size}/{quizLength}</th>
-					<th>
-						<button class="slim red outline" onclick={() => kickPlayer(player.id)}>Wyproś</button>
-					</th>
+					<th>Uczestnik</th>
+					<th>Status</th>
+					<th>Postęp</th>
+					<th style="width: 10%;">Akcje</th>
 				</tr>
-			{/each}
-		</tbody>
-	</table>
+			</thead>
+			<tbody>
+				{#each players.values() as player}
+					<tr>
+						<th>{player.nickname}</th>
+						{#if player.status == 'waiting'}
+							<th>Czeka</th>
+						{:else if player.status == 'started'}
+							<th>Rozwiązuje</th>
+						{:else if player.status == 'ended'}
+							<th>Ukończył</th>
+						{:else if player.status == 'left'}
+							<th>Wyszedł</th>
+						{/if}
+						<th>{player.solutions.size}/{quizLength}</th>
+						<th>
+							<button class="slim red outline" onclick={() => kickPlayer(player.id)}>Wyproś</button>
+						</th>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	</div>
 {/if}
