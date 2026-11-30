@@ -47,7 +47,8 @@
     onMount(() => {
         if (!browser) return;
 		
-		ws = new WebSocket(`ws://${window.location.host}/ws`);
+		const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
+		ws = new WebSocket(`${protocol}://${window.location.host}/ws`);
 
         ws.onopen = () => {
             send({
