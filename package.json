@@ -16,12 +16,14 @@
 		"test:unit": "vitest run",
 		"test:coverage": "vitest run --coverage",
 		"test:e2e": "playwright test",
-		"test:load": "node load/load-test.mjs"
+		"test:load": "node load/load-test.mjs",
+		"start": "tsx server.ts"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^1.4.0",
 		"@eslint/js": "^9.39.1",
 		"@sveltejs/adapter-auto": "^7.0.0",
+		"@sveltejs/adapter-node": "^5.5.8",
 		"@sveltejs/kit": "^2.48.5",
 		"@sveltejs/vite-plugin-svelte": "^6.2.1",
 		"@tailwindcss/vite": "^4.1.17",
@@ -51,6 +53,7 @@
 		"chart.js": "^4.5.1",
 		"svelte-chartjs": "^4.0.1",
 		"sveltekit-ws": "^1.0.1",
+		"tsx": "^4.23.15",
 		"ws": "^8.19.0"
 	}
 }

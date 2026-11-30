@@ -375,7 +375,7 @@ function sendError(connectionId: string, error: string) {
     getWebSocketManager().send(connectionId, wsMessage)
 }
 
-const ws = webSocketServer({
+export const wsOptions = {
     path: "/ws",
     handlers: {
         onMessage: async (connection, message) => {
@@ -437,6 +437,7 @@ const ws = webSocketServer({
             }
         }
     },
-})
+} satisfies Parameters<typeof webSocketServer>[0]
 
+const ws = webSocketServer(wsOptions)
 export default ws

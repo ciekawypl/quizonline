@@ -10,3 +10,9 @@
 Wersja developerska:
 
 	npm run dev
+
+Wersja produkcyjna:
+
+	npm ci
+	npx prisma generate DATABASE_URL="prod.db" npx prisma migrate deploy
+	npm run build ORIGIN=https://example.com DB_FILE=prod.db PORT=3000 npm start
